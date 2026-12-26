@@ -1,11 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>기술문서</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="운영체제, 개발 환경, 프로그래밍, 데이터베이스, 서버 및 강의 자료를 위한 개인 기술문서 라이브러리">
+<title>Tech Docs | 기술문서 라이브러리</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7f6;--surface:#fff;--ink:#182e2b;--muted:#65716d;--line:#dce5df;--accent:#20694f;--accent-bg:#e8f4ed;--hero:#173d32;--hero-muted:#c6ded1;--focus:#4e9b75;--shadow:0 2px 3px #182e2b08}
+*{box-sizing:border-box}
+html{font-size:16px}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}.top-inner{max-width:1300px;margin:auto;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.045em}.mark{width:35px;height:35px;display:grid;place-items:center;background:var(--accent);border-radius:9px;color:white;font-size:16px;font-weight:800;letter-spacing:-.04em}.toolbar{display:flex;gap:8px;align-items:center}.theme{border:1px solid var(--line);color:var(--muted);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:14px}
+.layout{max-width:1300px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:34px;padding:32px 30px 50px}.sidebar{align-self:start;position:sticky;top:24px}.sidebar h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:4px 12px 14px}.nav{display:grid;gap:3px}.nav button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 12px;font-size:14px;background:none;color:var(--muted);border:0;border-radius:7px;font-weight:600}.nav button:hover{background:var(--surface);color:var(--ink)}.nav button.active{background:var(--accent-bg);color:var(--accent);font-weight:750}.nav .count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}.nav button.active .count{color:var(--accent)}.sidebar-note{margin:26px 12px 0;padding-top:19px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}main{min-width:0}.hero{background:var(--hero);color:#f7fcf9;padding:32px 32px 34px;border-radius:16px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,39px);line-height:1.27;margin:0 0 11px;letter-spacing:-.055em}.hero p{font-size:15px;line-height:1.6;margin:0;color:var(--hero-muted);max-width:680px}.search{display:flex;align-items:center;gap:10px;margin-top:25px;background:#fff;color:#243e32;padding:0 14px;border-radius:9px;max-width:640px;min-height:49px}.search .mag{width:15px;height:15px;border:2px solid #61796b;border-radius:50%;position:relative;flex-shrink:0;margin-right:3px}.mag:after{content:"";position:absolute;right:-5px;bottom:-3px;width:6px;height:2px;background:#61796b;transform:rotate(45deg)}.search input{width:100%;min-width:0;border:0;padding:12px 0;background:transparent;color:#233c30;outline:none}.search:focus-within{box-shadow:0 0 0 3px #9ad0ae}.search input:focus-visible{outline:none}.clear{color:#536859;border:0;background:none;padding:8px;font-size:13px;white-space:nowrap}
+.status{color:#87611c;background:#fff8e6;border:1px solid #ead9ae;border-radius:8px;padding:12px 15px;margin-top:16px;font-size:13px}.status[hidden]{display:none}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:29px 0 15px}.section-head h2{font-size:22px;letter-spacing:-.035em;margin:0}.result-count{color:var(--muted);font-size:13px;font-weight:500;margin-left:8px;white-space:nowrap}.sort{max-width:150px;border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:8px;padding:7px 10px;font-size:13px}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.doc{display:flex;flex-direction:column;min-height:230px;padding:23px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);transition:transform .15s,border-color .15s,box-shadow .15s}.doc:hover{transform:translateY(-2px);border-color:var(--focus);box-shadow:0 6px 18px #243b2912}.doc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}.category{background:var(--accent-bg);color:var(--accent);font-weight:700;padding:4px 9px;border-radius:5px;font-size:12px}.date{font-size:12px;color:var(--muted);white-space:nowrap}.doc h3{font-size:19px;line-height:1.5;letter-spacing:-.035em;margin:0 0 10px;overflow-wrap:anywhere}.doc p{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.75;overflow-wrap:anywhere}.tags{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:auto;font-size:11px;color:var(--muted)}.tag{overflow-wrap:anywhere}.doc-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:var(--accent);font-weight:700;font-size:13px}.doc-bottom .path{font-size:11px;color:var(--muted);font-weight:400;overflow-wrap:anywhere}.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:42px 22px;text-align:center;color:var(--muted);background:var(--surface)}.empty strong{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}.empty button{margin-top:14px;background:var(--accent);color:white;border:0;border-radius:7px;padding:7px 15px;font-size:13px}.footer{border-top:1px solid var(--line);padding:18px 30px;font-size:12px;color:var(--muted);max-width:1300px;margin:0 auto}.loading{padding:20px;color:var(--muted)}
+[data-theme="dark"]{color-scheme:dark;--bg:#121b19;--surface:#1a2925;--ink:#f0f6f1;--muted:#afc1b7;--line:#30433b;--accent:#a5ddbd;--accent-bg:#263f32;--hero:#1d4738;--hero-muted:#d3e9da;--focus:#8bcfa6;--shadow:0 2px 3px #0003}
+[data-theme="dark"] .mark,[data-theme="dark"] .empty button{background:#a5ddbd;color:#173d32}[data-theme="dark"] .status{background:#392f1d;color:#ffdc92;border-color:#675431}
+@media(max-width:1000px){.docs{grid-template-columns:1fr}.layout{gap:24px;grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:670px){.top-inner{padding:13px 16px}.layout{display:flex;flex-direction:column;gap:17px;padding:18px 16px 34px}.sidebar{position:static;width:100%}.sidebar h2,.sidebar-note{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:4px}.nav button{flex:none;gap:8px;border:1px solid var(--line);white-space:nowrap;padding:7px 11px;background:var(--surface)}.nav button.active{border-color:var(--accent)}.hero{padding:24px 20px}.hero h1{font-size:29px}.hero p{font-size:14px}.section-head{margin-top:23px}.section-head h2{font-size:20px}.doc{padding:17px}.doc-top{flex-wrap:wrap}.doc h3{font-size:18px}.doc p{font-size:14px}.brand{font-size:18px}.theme{font-size:12px}.footer{padding:16px}.result-count{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-    <h1>개인 기술문서 사이트</h1>
-    <p>GitHub Pages 테스트입니다.</p>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="Tech Docs 홈"><span class="mark" aria-hidden="true">TD</span><span>Tech Docs</span></a><div class="toolbar"><button class="theme" id="theme" type="button" aria-label="색상 모드 변경">다크 모드</button></div></div></header>
+<div class="layout">
+<aside class="sidebar"><h2>문서 분류</h2><nav class="nav" id="categoryNav" aria-label="문서 분류"></nav><p class="sidebar-note">등록된 기술문서를 분야별로 찾아볼 수 있습니다.</p></aside>
+<main>
+<div class="hero"><h1>기술문서 라이브러리</h1><p>개발과 시스템 운영 과정에서 작성한 기술문서, 설치 가이드, 실습 및 강의 자료를 한곳에서 찾아보세요.</p>
+<div class="search" role="search"><span class="mag" aria-hidden="true"></span><input id="query" type="search" placeholder="문서 제목, 설명, 태그로 검색" aria-label="문서 검색" autocomplete="off"><button class="clear" id="clear" type="button" hidden>지우기</button></div></div>
+<div class="status" id="notice" role="status" hidden></div>
+<div class="section-head"><h2><span id="sectionTitle">전체 문서</span><span class="result-count" id="resultCount" aria-live="polite"></span></h2><select class="sort" id="sort" aria-label="문서 정렬"><option value="updated">최근 수정순</option><option value="created">최근 등록순</option><option value="title">제목순</option></select></div>
+<div class="docs" id="documents"><div class="loading">문서 목록을 불러오는 중입니다.</div></div>
+<noscript><p>검색과 카테고리 분류를 사용하려면 JavaScript를 활성화하세요.</p><a href="os/linux-mint.html">MacBook Pro 2015 · Linux Mint 듀얼 부팅 설치 가이드</a></noscript>
+</main></div>
+<footer class="footer">Tech Docs · 개인 기술문서 라이브러리</footer>
+<script>
+"use strict";
+const initial = {
+  "categories": [
+    {"id":"os","name":"운영체제"},
+    {"id":"development","name":"개발 환경"},
+    {"id":"programming","name":"프로그래밍"},
+    {"id":"database","name":"데이터베이스"},
+    {"id":"server","name":"서버·네트워크"},
+    {"id":"lecture","name":"강의 자료"}
+  ],
+  "documents": [
+    {
+      "id":"linux-mint-2015",
+      "title":"MacBook Pro 2015 · Linux Mint 듀얼 부팅 설치 가이드",
+      "description":"기존 macOS를 유지하면서 Linux Mint 22.1 Cinnamon을 설치한 실제 과정. SSD 파티션 설정, USB 부팅, EXT4 및 EFI 설정, 듀얼 부팅 확인과 업데이트를 정리했습니다.",
+      "category":"os",
+      "path":"os/linux-mint.html",
+      "created":"2026-12-26",
+      "updated":"2026-12-26",
+      "tags":["Linux Mint","macOS","MacBook Pro","듀얼 부팅","설치 가이드"]
+    }
+  ]
+};
+const $=id=>document.getElementById(id);
+let data=initial, active="all";
+const search=$("query"), sort=$("sort"), nav=$("categoryNav"), container=$("documents"), notice=$("notice");
+const collator=new Intl.Collator("ko",{numeric:true,sensitivity:"base"});
+function text(tag,value,cls){const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=value;return node;}
+function safePath(value){
+  if(typeof value!=="string" || !value || value.startsWith("/") || value.includes("\\") || value.includes(":") || /(?:^|\/)\.\.(?:\/|$)/.test(value))return null;
+  if(!/^[\p{L}\p{N}_ .\-/]+\.html?$/iu.test(value))return null;
+  return value;
+}
+function validDate(value){return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"";}
+function normalize(raw){
+  if(!raw||!Array.isArray(raw.categories)||!Array.isArray(raw.documents))throw new Error("문서 목록 형식 오류");
+  const seen=new Set(),categories=[];
+  for(const c of raw.categories){if(c&&typeof c.id==="string"&&c.id!=="all"&&typeof c.name==="string"&&!seen.has(c.id)){seen.add(c.id);categories.push({id:c.id,name:c.name});}}
+  const documents=[];
+  for(const d of raw.documents){
+    if(!d||typeof d.title!=="string"||!d.title.trim()||!safePath(d.path))continue;
+    documents.push({id:String(d.id||d.path),title:d.title,description:typeof d.description==="string"?d.description:"",category:seen.has(d.category)?d.category:"other",path:safePath(d.path),created:validDate(d.created),updated:validDate(d.updated),tags:Array.isArray(d.tags)?d.tags.filter(t=>typeof t==="string"):[]});
+  }
+  if(documents.some(d=>d.category==="other")&&!seen.has("other"))categories.push({id:"other",name:"기타"});
+  return {categories,documents};
+}
+function renderNav(){
+  nav.replaceChildren();
+  const categories=[{id:"all",name:"전체 문서"},...data.categories];
+  for(const c of categories){
+    const b=document.createElement("button");b.type="button";b.classList.toggle("active",active===c.id);b.setAttribute("aria-pressed",String(active===c.id));
+    b.append(text("span",c.name),text("span",String(c.id==="all"?data.documents.length:data.documents.filter(d=>d.category===c.id).length),"count"));
+    b.addEventListener("click",()=>{active=c.id;render();const current=[...nav.querySelectorAll("button")].find(x=>x.dataset.category===c.id);if(current)current.focus({preventScroll:true});});
+    b.dataset.category=c.id;nav.append(b);
+  }
+}
+function docCard(d){
+  const a=document.createElement("a");a.className="doc";a.setAttribute("href",d.path);a.setAttribute("aria-label",d.title+" 문서 열기");
+  const category=data.categories.find(c=>c.id===d.category)?.name||"기타", top=document.createElement("div");top.className="doc-top";
+  top.append(text("span",category,"category"));
+  const date=d.updated||d.created;
+  if(date){const t=text("time",(d.updated?"수정 ":"등록 ")+date.replaceAll("-","."),"date");t.dateTime=date;top.append(t);}
+  a.append(top,text("h3",d.title));
+  if(d.description)a.append(text("p",d.description));
+  if(d.tags.length){const tags=document.createElement("div");tags.className="tags";for(const tag of d.tags)tags.append(text("span","#"+tag,"tag"));a.append(tags);}
+  const bottom=document.createElement("div");bottom.className="doc-bottom";bottom.append(text("span",d.path,"path"),text("span","문서 열기 →"));a.append(bottom);
+  return a;
+}
+function render(){
+  renderNav();
+  const category=data.categories.find(c=>c.id===active);
+  $("sectionTitle").textContent=category?category.name:"전체 문서";
+  const words=search.value.trim().toLocaleLowerCase("ko").split(/\s+/).filter(Boolean);
+  $("clear").hidden=search.value.length===0;
+  const items=data.documents.filter(d=>{
+    if(active!=="all"&&d.category!==active)return false;
+    const hay=[d.title,d.description,d.path,...d.tags,data.categories.find(c=>c.id===d.category)?.name||""].join(" ").toLocaleLowerCase("ko");
+    return words.every(w=>hay.includes(w));
+  });
+  items.sort((a,b)=>sort.value==="title"?collator.compare(a.title,b.title):sort.value==="created"?(b.created||"").localeCompare(a.created||"")||collator.compare(a.title,b.title):(b.updated||b.created||"").localeCompare(a.updated||a.created||"")||collator.compare(a.title,b.title));
+  $("resultCount").textContent=items.length+"개";
+  container.replaceChildren();
+  if(!items.length){
+    const empty=document.createElement("div");empty.className="empty";
+    empty.append(text("strong",words.length?"검색 결과가 없습니다.":"등록된 문서가 없습니다."),text("span",words.length?"다른 검색어로 다시 검색해 보세요.":"다른 분류를 선택하거나 새 문서가 등록될 때 확인하세요."));
+    const reset=text("button","전체 문서 보기");reset.type="button";reset.addEventListener("click",()=>{active="all";search.value="";render();});empty.append(reset);container.append(empty);
+  }else for(const doc of items)container.append(docCard(doc));
+}
+search.addEventListener("input",render);sort.addEventListener("change",render);
+$("clear").addEventListener("click",()=>{search.value="";render();search.focus();});
+const themeBtn=$("theme");
+function theme(mode,persist=false){document.documentElement.dataset.theme=mode;themeBtn.textContent=mode==="dark"?"라이트 모드":"다크 모드";themeBtn.setAttribute("aria-pressed",String(mode==="dark"));if(persist)try{localStorage.setItem("tech-docs-theme",mode);}catch{}}
+let saved;try{saved=localStorage.getItem("tech-docs-theme");}catch{}
+theme(saved==="dark"||saved==="light"?saved:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+themeBtn.addEventListener("click",()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark",true));
+async function load(){
+  data=normalize(initial);render();
+  if(location.protocol==="file:"){notice.hidden=false;notice.textContent="로컬 미리보기입니다. GitHub Pages에서는 documents.json의 최신 목록을 읽습니다.";return;}
+  try{const r=await fetch("./documents.json",{cache:"no-cache"});if(!r.ok)throw new Error("목록 파일을 불러오지 못했습니다.");data=normalize(await r.json());if(!data.categories.some(c=>c.id===active))active="all";render();}
+  catch(e){notice.hidden=false;notice.textContent="최신 문서 목록을 불러오지 못해 기본 목록을 표시합니다. documents.json이 index.html과 같은 폴더에 있는지 확인하세요.";}
+}
+load();
+</script>
 </body>
 </html>

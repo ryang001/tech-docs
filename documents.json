@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {"id":"os","name":"운영체제"},
+    {"id":"development","name":"개발 환경"},
+    {"id":"programming","name":"프로그래밍"},
+    {"id":"database","name":"데이터베이스"},
+    {"id":"server","name":"서버·네트워크"},
+    {"id":"lecture","name":"강의 자료"}
+  ],
+  "documents": [
+    {
+      "id":"linux-mint-2015",
+      "title":"MacBook Pro 2015 · Linux Mint 듀얼 부팅 설치 가이드",
+      "description":"기존 macOS를 유지하면서 Linux Mint 22.1 Cinnamon을 설치한 실제 과정. SSD 파티션 설정, USB 부팅, EXT4 및 EFI 설정, 듀얼 부팅 확인과 업데이트를 정리했습니다.",
+      "category":"os",
+      "path":"os/linux-mint.html",
+      "created":"2026-12-26",
+      "updated":"2026-12-26",
+      "tags":["Linux Mint","macOS","MacBook Pro","듀얼 부팅","설치 가이드"]
+    }
+  ]
+}
