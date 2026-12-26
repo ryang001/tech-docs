@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GitHub Pages로 개인 기술문서 사이트를 만드는 실제 구축 절차와 운영 방법">
+<title>GitHub Pages · 개인 기술문서 사이트 구축 가이드</title>
+<style>
+:root{--bg:#f2f6f3;--paper:#fff;--ink:#19302b;--muted:#5f7068;--line:#d7e3da;--green:#237b58;--greenlight:#e8f4eb;--blue:#426b9c;--amber:#91601e;--red:#a53836}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--green);text-underline-offset:3px}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #50a77d;outline-offset:3px}
+.head{background:#173b31;color:#f6fbf8;padding:24px 24px 45px}.head-inner{max-width:1140px;margin:auto}.headbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:24px}.headbar a{color:#d4e9da;font-size:.88rem;text-decoration:none}.headbar time{color:#a8c9b5;font-size:.85rem}.head h1{font-size:clamp(28px,4.6vw,48px);letter-spacing:-.05em;line-height:1.22;margin:0 0 12px}.head p{margin:0;color:#cce2d3;max-width:800px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{padding:4px 12px;border:1px solid #ffffff38;border-radius:18px;color:#d5eade;font-size:.83rem}
+.layout{max-width:1190px;margin:auto;padding:27px 25px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:26px}.toc{position:sticky;top:20px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 12px}.toc strong{display:block;font-size:1rem;margin:4px 9px 10px}.toc a{display:block;padding:6px 9px;font-size:.87rem;text-decoration:none;color:var(--muted);border-radius:6px;line-height:1.5}.toc a:hover{color:var(--green);background:var(--greenlight)}.print{width:100%;margin-top:15px;background:var(--greenlight);color:var(--green);border:0;border-radius:6px;padding:8px;font-size:.88rem}
+main{min-width:0}section{padding:25px 29px;margin-bottom:20px;background:var(--paper);border:1px solid var(--line);border-radius:13px;scroll-margin-top:18px}h2{font-size:1.49rem;line-height:1.45;letter-spacing:-.035em;margin:0 0 15px}h2 .num{color:var(--green);font-size:.75em;margin-right:9px}h3{font-size:1.1rem;line-height:1.5;margin:23px 0 9px;letter-spacing:-.02em}p{margin:10px 0}ol,ul{padding-left:23px;margin:12px 0}li{margin:6px 0}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.94rem}th,td{padding:11px 12px;border-bottom:1px solid #e0e9e2;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf4ef;color:#365244}tr:last-child td{border-bottom:0}.tablewrap{overflow-x:auto}.callout{background:var(--greenlight);border-left:4px solid #45946b;border-radius:6px;padding:12px 16px;margin:16px 0}.warning{background:#fff6e5;border-color:#c08a32;color:#704b19}.danger{background:#fff0ed;border-color:#c25449;color:#7b3030}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.sub{font-size:.86rem;color:var(--muted)}code,kbd{background:#eef3ef;border-radius:4px;padding:2px 5px;font: .93em/1.5 Consolas,Menlo,monospace;overflow-wrap:anywhere}pre{background:#1c302a;color:#eff8f2;border-radius:9px;padding:16px;line-height:1.65;overflow:auto;white-space:pre;tab-size:2;margin:12px 0;font:13px/1.6 Consolas,Menlo,monospace}pre code{background:none;color:inherit;padding:0;overflow-wrap:normal}.codebox{position:relative}.copy{position:absolute;right:9px;top:9px;border:1px solid #ffffff35;background:#ffffff12;color:#e5f5eb;border-radius:6px;padding:4px 8px;font-size:.76rem}.codebox pre{padding-top:43px}.copy[hidden]{display:none}.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 8px}.flow>div{position:relative;padding:16px 13px;border:1px solid #b7d2c0;background:#eef5f0;border-radius:9px;text-align:center;font-size:.85rem;line-height:1.5}.flow>div:not(:last-child):after{content:"→";position:absolute;right:-18px;top:calc(50% - 12px);color:#72907e;font-size:17px}.flow b{display:block;font-size:1rem;color:#205d45;margin-bottom:6px}.path{display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:#f4f7f4;border-radius:8px;padding:13px;margin:12px 0}.path strong{font-size:.87rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px}.path span{color:#84978b;font-size:.9rem}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.tile{padding:15px;border:1px solid var(--line);border-radius:9px;background:#fafcfb}.tile h3{margin:0 0 8px;font-size:.98rem}.tile p{font-size:.89rem;margin:5px 0}.pill{display:inline-block;font-size:.78rem;padding:3px 8px;border-radius:6px;background:var(--greenlight);color:var(--green);font-weight:700}.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.status-card{padding:12px;border-radius:8px;background:#f6f8f7;border:1px solid var(--line);font-size:.85rem}.status-card b{display:block;margin-bottom:4px}.status-card.wait b{color:#986d22}.status-card.ok b{color:var(--green)}.status-card.fail b{color:var(--red)}.qa label{display:flex;align-items:flex-start;gap:10px;padding:7px 0}.qa input{width:18px;height:18px;margin-top:5px;accent-color:var(--green);flex-shrink:0}.qa label:has(input:checked){color:var(--muted)}.qa label:has(input:checked) span{text-decoration:line-through}.progress{display:flex;align-items:center;gap:12px;margin:8px 0 17px}.progress progress{width:100%;height:9px;accent-color:var(--green)}.progress output{min-width:56px;text-align:right;color:var(--muted);font-size:.85rem}.refs{font-size:.89rem}.refs a{overflow-wrap:anywhere}footer{padding:0 24px 35px;text-align:center;font-size:.84rem;color:var(--muted)}
+@media(max-width:780px){.head{padding:17px 17px 30px}.headbar{padding-bottom:20px}.layout{display:block;padding:14px}.toc{position:static;display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}.toc strong,.toc .print{grid-column:1/-1}.toc a{font-size:.82rem}section{padding:21px 16px}th,td{padding:9px 7px;font-size:.87rem}.flow{grid-template-columns:1fr;gap:19px}.flow>div:not(:last-child):after{content:"↓";right:auto;top:auto;bottom:-21px;left:calc(50% - 6px)}.split{grid-template-columns:1fr}.status-grid{grid-template-columns:1fr}}
+@media print{body{background:#fff;font-size:10.5pt}.head{color:#19302b;background:white;padding:14px 0;border-bottom:2px solid #237b58}.headbar a,.headbar time,.head p{color:#426255}.chips span{color:#426255;border-color:#bcd3c4}.head h1{font-size:28px}.layout{display:block;padding:0;max-width:none}.toc,.copy{display:none}section{border:0;margin:0;padding:15px 0}h2,h3{break-after:avoid}table,.callout,.flow,.tile,.status-grid{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}.codebox pre{padding-top:16px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="head"><div class="head-inner"><div class="headbar"><a href="../index.html">← Tech Docs 문서 목록</a><time datetime="2026-12-26">2026.12.26</time></div><h1>GitHub Pages<br>개인 기술문서 사이트 구축 가이드</h1><p>기존 GitHub 계정으로 정적 웹사이트를 생성하고, HTML 문서를 폴더별로 분류해 관리하는 실제 구축 기록.</p><div class="chips"><span>기존 GitHub 계정</span><span>tech-docs 저장소</span><span>main 브랜치</span><span>HTML + JSON</span></div></div></header>
+<div class="layout"><nav class="toc" aria-label="문서 목차"><strong>목차</strong><a href="#intro">구축 결과 및 운영 구조</a><a href="#repo">01. 저장소 생성</a><a href="#pages">02. Pages 활성화</a><a href="#first">03. 첫 문서 업로드</a><a href="#address">04. 접속 및 404 해결</a><a href="#folders">05. 폴더 구성</a><a href="#blank">06. 빈 페이지 해결</a><a href="#portal">07. 메인 페이지 구성</a><a href="#register">08. 새 문서 등록</a><a href="#deploy">09. 배포 및 검증</a><a href="#manage">10. Git 관리 및 이전</a><a href="#check">최종 점검</a><button class="print" type="button" onclick="window.print()">인쇄 / PDF 저장</button></nav>
+<main>
+<section id="intro"><h2>구축 결과 및 운영 구조</h2><p>GitHub Pages는 저장소의 정적 파일을 웹으로 제공하는 서비스다. 별도 계정이나 운영 서버는 필요하지 않다. 이번에는 기존 계정에 <code>tech-docs</code> 프로젝트 저장소를 만들고 개인 기술문서 사이트를 운영하였다.</p>
+<div class="flow" aria-label="정적 사이트 배포 흐름"><div><b>HTML / JSON 제작</b>개발 PC 또는 AI 도구</div><div><b>GitHub 저장소</b>main 브랜치에 Commit</div><div><b>GitHub Pages</b>자동 배포 · 브라우저 열람</div></div>
+<p class="sub">배포 대상은 저장소의 루트 폴더이며, 각 문서는 상대경로로 연결된다.</p>
+<div class="tablewrap"><table><thead><tr><th>항목</th><th>구성</th></tr></thead><tbody><tr><td>저장소</td><td>tech-docs (Public)</td></tr><tr><td>배포</td><td>Deploy from a branch · main · / (root)</td></tr><tr><td>기본 페이지</td><td>index.html</td></tr><tr><td>문서 목록</td><td>documents.json</td></tr><tr><td>최초 등록 문서</td><td>os/linux-mint.html</td></tr><tr><td>추가 서버·DB</td><td>필요 없음</td></tr></tbody></table></div>
+<div class="callout">실제 확인 결과: Linux Mint 안내서 접속, 폴더 이동 후 재업로드, 메인 페이지와 카테고리 및 검색 기능 정상 동작 확인.</div>
+<div class="callout danger"><b>공개 사이트 주의:</b> 무료 공개 저장소의 웹사이트와 Git 이력은 외부에 공개된다. 개인정보, 계정 정보, API 키, 회사 내부 자료 및 배포 권한이 없는 이미지·자료를 올리지 않는다. 단순히 파일을 삭제해도 Git 이력에는 남을 수 있다.</div></section>
+<section id="repo"><h2><span class="num">01</span>기술문서 전용 Repository 생성</h2><ol><li>기존 GitHub 계정으로 로그인한다.</li><li><a href="https://github.com/new">새 저장소 생성 페이지</a>에 접속한다.</li><li>다음 값을 설정한 후 <b>Create repository</b>를 선택한다.</li></ol>
+<table><thead><tr><th>항목</th><th>입력값</th></tr></thead><tbody><tr><td>Owner</td><td>기존 계정</td></tr><tr><td>Repository name</td><td>tech-docs</td></tr><tr><td>Description</td><td>Personal Technical Documentation (선택)</td></tr><tr><td>Visibility</td><td>Public</td></tr><tr><td>Add README</td><td>On / 체크 (초기 main 브랜치 생성)</td></tr><tr><td>.gitignore / License</td><td>초기 구성 시 None, 필요에 따라 선택</td></tr></tbody></table>
+<p>기존 소스코드 저장소와 분리하면 문서 관리 및 공개 범위 관리가 편리하다. 계정에 이미 대표 사이트가 있더라도 별도 프로젝트 사이트를 만들 수 있다.</p></section>
+<section id="pages"><h2><span class="num">02</span>GitHub Pages 기능 활성화</h2>
+<div class="path" aria-label="설정 메뉴 경로"><strong>tech-docs</strong><span>→</span><strong>Settings</strong><span>→</span><strong>Pages</strong><span>→</span><strong>Build and deployment</strong></div>
+<ol><li>저장소의 Settings 탭을 선택한다.</li><li>왼쪽 메뉴에서 Pages를 선택한다.</li><li>Build and deployment 항목을 설정하고 Save를 누른다.</li></ol>
+<table><thead><tr><th>설정</th><th>값</th></tr></thead><tbody><tr><td>Source</td><td>Deploy from a branch</td></tr><tr><td>Branch</td><td>main</td></tr><tr><td>Folder</td><td>/ (root)</td></tr></tbody></table>
+<div class="callout">별도의 GitHub Actions 파일을 직접 작성하지 않아도 된다. main 브랜치에 파일을 Commit하면 GitHub가 Pages 배포를 수행한다.</div>
+<p>자세한 실제 설정 화면은 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub 공식 배포 설정 매뉴얼</a>에서 확인할 수 있다.</p></section>
+<section id="first"><h2><span class="num">03</span>첫 HTML 문서 업로드</h2><p>이번에는 기존에 작성한 Linux Mint 듀얼 부팅 가이드를 먼저 등록했다. HTML 안에 이미지와 CSS가 포함되어 있으므로 HTML 파일 하나만 업로드하면 된다.</p><div class="path"><strong>Code</strong><span>→</span><strong>Add file</strong><span>→</span><strong>Upload files</strong><span>→</span><strong>Commit changes</strong></div><ol><li>다운로드한 파일을 <code>linux-mint.html</code>로 변경한다.</li><li>저장소의 루트에서 Upload files를 선택한다.</li><li>파일을 드래그 앤 드롭하거나 파일 선택 창에서 선택한다.</li><li>등록할 파일 목록을 확인하고 Commit changes를 누른다.</li></ol>
+<p class="sub">여러 파일을 함께 선택할 수 있다. 업로드 대상 폴더를 먼저 확인하고, 파일에 변경 사항이 저장되도록 Commit까지 해야 한다.</p>
+<div class="split"><div class="tile"><h3>초기 파일 구조</h3><pre>tech-docs/
+├── README.md
+└── linux-mint.html</pre></div><div class="tile"><h3>개별 문서 접속</h3><p><code>https://사용자ID.github.io/tech-docs/linux-mint.html</code></p><p>계정의 실제 아이디를 대입한다.</p></div></div></section>
+<section id="address"><h2><span class="num">04</span>웹사이트 접속 및 404 오류 해결</h2><p>최초 접속 시 404가 발생했지만, 프로젝트 이름인 <code>/tech-docs/</code>와 파일명을 포함하여 접속하자 정상적으로 표시되었다.</p>
+<table><thead><tr><th>접속 경로</th><th>의미</th></tr></thead><tbody><tr><td>사용자ID.github.io/</td><td>계정 대표 사이트 (별도 구성하지 않으면 404 가능)</td></tr><tr><td>사용자ID.github.io/tech-docs/</td><td>프로젝트 사이트의 시작 페이지</td></tr><tr><td>사용자ID.github.io/tech-docs/linux-mint.html</td><td>초기 개별 문서 주소</td></tr><tr><td>사용자ID.github.io/tech-docs/os/linux-mint.html</td><td>폴더 이동 이후 주소</td></tr></tbody></table>
+<p>루트 페이지는 배포 소스의 <code>index.html</code>, <code>index.md</code> 또는 <code>README.md</code> 등의 시작 파일을 사용한다. 개별 문서는 파일명까지 정확하게 입력해야 한다.</p>
+<h3>404 확인 순서</h3><ol><li>Settings → Pages에서 실제 사이트 주소 또는 Visit site 링크를 확인한다.</li><li>Actions의 최근 배포 상태를 확인한다.</li><li>URL의 저장소명, 폴더명, 파일명 및 대소문자를 확인한다.</li><li>배포 대상이 main / (root)이며 해당 경로에 파일이 존재하는지 확인한다.</li><li>최초 배포 또는 수정된 파일 반영에 최대 약 10분이 걸릴 수 있으므로 완료 후 다시 확인한다.</li></ol>
+<p class="sub">공식 도움말: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">404 오류 해결</a> · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">사이트 생성 및 배포 확인</a></p></section>
+<section id="folders"><h2><span class="num">05</span>폴더 구조로 문서 분류</h2><p>GitHub Pages는 일반 웹서버처럼 하위 폴더와 상대 경로를 지원한다. 현재 Linux Mint 가이드는 운영체제 분류에 속하므로 <code>os/linux-mint.html</code>로 관리한다.</p>
+<div class="split"><div class="tile"><h3>분류 전</h3><pre>tech-docs/
+├── README.md
+└── linux-mint.html</pre></div><div class="tile"><h3>분류 후</h3><pre>tech-docs/
+├── README.md
+└── os/
+    └── linux-mint.html</pre></div></div>
+<h3>웹에서 안전하게 폴더 생성하는 방법</h3><ol><li>저장소 루트의 Add file → Create new file을 선택한다.</li><li>파일명에 <code>os/README.md</code>를 입력하고 간단한 설명을 작성한 후 Commit한다. (Git은 빈 폴더를 독립적으로 기록하지 않는다.)</li><li>생성된 os 폴더에 들어가 Upload files로 원본 HTML을 업로드한다.</li><li>새 주소가 정상 동작하는지 확인한 후 기존 루트 파일을 삭제한다. 기존 주소 링크가 필요하면 문서 이동 안내 페이지를 남겨도 된다.</li></ol>
+<div class="callout warning"><b>주의:</b> 큰 HTML 파일을 웹 편집기로 열면 편집 또는 미리보기가 제한될 수 있다. 내용이 보이지 않을 때는 이름만 바꿔 Commit하지 말고 원본 파일 업로드 또는 로컬 Git 이동을 사용한다.</div></section>
+<section id="blank"><h2><span class="num">06</span>실제 문제: 파일 이동 후 빈 페이지</h2>
+<div class="tablewrap"><table><thead><tr><th style="width:25%">증상</th><th>내용</th></tr></thead><tbody><tr><td>발생 상황</td><td>약 2.15MB의 HTML을 GitHub 웹 편집기에서 열었을 때 내용이 표시되지 않았다. 파일명 경로만 변경하고 저장한 후 문서가 빈 페이지로 표시되었다.</td></tr><tr><td>추정 원인</td><td>웹 편집기가 대상 파일 내용을 정상적으로 불러오지 못한 상태에서 변경 사항이 저장되었거나, 빈 파일이 배포된 것으로 추정된다. 실제 Git diff를 확인한 것은 아니다.</td></tr><tr><td>해결</td><td>os 폴더 안에서 PC에 저장된 원본 linux-mint.html을 동일 이름으로 다시 업로드하여 Commit했다.</td></tr><tr><td>결과</td><td>이후 자동 재배포가 완료되고 새 주소에서 문서가 정상적으로 열리는 것을 확인했다.</td></tr></tbody></table></div>
+<h3>재발 시 대처</h3><ol><li>GitHub 파일 화면에서 파일 크기를 확인한다. 원본과 크기가 크게 다르면 이전 버전 또는 백업 원본을 확인한다.</li><li>정상 파일을 같은 경로에 업로드한다. 동일 이름의 파일 교체는 의도한 경우만 진행한다.</li><li>Commit 완료 후 Actions에서 해당 변경에 대한 배포를 확인한다.</li><li>브라우저를 강력 새로 고침한다. 그래도 빈 화면이면 개발자 도구의 Network에서 HTML 응답과 콘솔 오류를 확인한다.</li></ol>
+<table><thead><tr><th>환경</th><th>강력 새로 고침</th></tr></thead><tbody><tr><td>Windows / Linux</td><td><kbd>Ctrl + F5</kbd> 또는 <kbd>Ctrl + Shift + R</kbd></td></tr><tr><td>macOS</td><td><kbd>Command + Shift + R</kbd></td></tr></tbody></table>
+<p>GitHub의 파일 내용 미리보기 제한과 Pages 배포 제한은 서로 다르다. 브라우저를 통한 파일 업로드는 파일당 25MiB까지 지원되지만, 편집 가능 여부는 별개다. <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">공식 파일 크기 안내</a></p></section>
+<section id="portal"><h2><span class="num">07</span>개인 기술문서 포털 메인 페이지 구성</h2><p>개별 HTML 링크를 직접 입력하는 대신 메인 페이지에서 문서 목록을 검색하고 클릭할 수 있도록 구성한다. 이번에는 별도의 데이터베이스 없이 HTML과 JSON 두 파일을 사용했다.</p>
+<div class="flow"><div><b>index.html</b>페이지 디자인 · 검색 · 분류</div><div><b>documents.json</b>등록 문서 정보 및 카테고리</div><div><b>개별 HTML</b>각 폴더의 가이드 열람</div></div>
+<pre>tech-docs/
+├── README.md
+├── index.html
+├── documents.json
+└── os/
+    └── linux-mint.html</pre>
+<table><thead><tr><th>파일</th><th>역할</th></tr></thead><tbody><tr><td>index.html</td><td>카테고리 탐색, 제목·설명·태그 검색, 문서 개수, 날짜·제목 정렬, 다크 모드, 모바일 대응</td></tr><tr><td>documents.json</td><td>카테고리와 문서 메타데이터 원본. 새 문서 등록 시 목록 수정</td></tr><tr><td>개별 HTML</td><td>실제 기술문서 내용. 상대경로로 연결</td></tr></tbody></table>
+<ol><li>저장소 최상위에서 두 파일을 한꺼번에 업로드한다. os 폴더 안에 넣지 않는다.</li><li>Commit changes 이후 Pages 배포 완료를 기다린다.</li><li>프로젝트 사이트 주소 <code>https://사용자ID.github.io/tech-docs/</code>로 접속한다.</li><li>Linux Mint 문서 링크를 클릭하고 검색, 카테고리 및 다크 모드를 확인한다.</li></ol>
+<div class="callout">실제 설치 기록: 사용자가 메인 페이지와 기존 문서 링크가 정상적으로 동작함을 확인했다.</div></section>
+<section id="register"><h2><span class="num">08</span>새로운 기술문서 등록</h2>
+<p>현재 사이트의 <code>documents.json</code> 구조는 카테고리 배열과 문서 배열로 구성된다. HTML 파일만 올리면 직접 URL로 볼 수 있지만, 메인 목록에 표시하려면 문서 정보를 추가해야 한다.</p>
+<h3>카테고리와 폴더</h3><table><thead><tr><th>카테고리 ID / 폴더</th><th>표시 이름</th></tr></thead><tbody><tr><td>os</td><td>운영체제</td></tr><tr><td>development</td><td>개발 환경</td></tr><tr><td>programming</td><td>프로그래밍</td></tr><tr><td>database</td><td>데이터베이스</td></tr><tr><td>server</td><td>서버·네트워크</td></tr><tr><td>lecture</td><td>강의 자료</td></tr></tbody></table>
+<h3>이 문서를 등록하는 실제 예시</h3><ol><li>저장소에 <code>server/</code> 폴더를 만들고 이 HTML 파일을 <code>server/github-pages.html</code>에 업로드한다.</li><li>루트의 <code>documents.json</code>을 열어 <code>documents</code> 배열 끝에 다음 객체를 추가한다.</li><li>기존 마지막 객체와 새 객체 사이에 쉼표를 추가한다. JSON의 마지막 객체 뒤에는 쉼표를 붙이지 않는다.</li><li>기존 문서를 삭제하지 않았는지 확인하고 두 파일을 Commit한 후 배포를 확인한다.</li></ol>
+<div class="codebox"><button class="copy" type="button" data-copy="entry">복사</button><pre id="entry"><code>{
+  "id": "github-pages-guide",
+  "title": "GitHub Pages · 개인 기술문서 사이트 구축 가이드",
+  "description": "기존 GitHub 계정으로 기술문서 사이트를 구성하는 방법과 문서 등록, 자동 배포, 404 및 빈 페이지 문제 해결 기록.",
+  "category": "server",
+  "path": "server/github-pages.html",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "tags": ["GitHub Pages", "GitHub", "HTML", "정적 웹사이트", "자동 배포"]
+}</code></pre></div>
+<div class="callout warning"><b>기존 JSON 전체를 덮어쓰지 않는다.</b> 위 예시는 문서 객체 한 건으로, 기존 <code>documents</code> 배열에 삽입한다. <code>path</code>는 루트 기준 상대경로를 사용하고 실제 업로드 파일의 대소문자와 일치해야 한다. 메인 페이지는 문서 제목·설명·태그를 검색하며 개별 HTML 전문 검색은 제공하지 않는다.</div>
+<p>등록 후 예상 구조:</p><pre>tech-docs/
+├── README.md
+├── index.html
+├── documents.json
+├── os/
+│   └── linux-mint.html
+└── server/
+    └── github-pages.html</pre>
+<p>이제 새 문서는 메인 페이지의 서버·네트워크 카테고리에서 선택할 수 있다.</p></section>
+<section id="deploy"><h2><span class="num">09</span>자동 배포와 반영 여부 확인</h2><p>파일을 업로드하고 Commit하면 설정된 브랜치의 변경이 Pages 배포를 트리거한다. 별도의 서버 재시작은 하지 않는다.</p>
+<div class="path"><strong>Actions</strong><span>→</span><strong>pages build and deployment</strong><span>→</span><strong>가장 최근 실행</strong></div>
+<div class="status-grid"><div class="status-card wait"><b>● 실행 중 / 대기</b>배포 완료까지 기다린다.</div><div class="status-card ok"><b>✓ 성공</b>최근 Commit에 해당하는 실행인지 확인 후 사이트 접속.</div><div class="status-card fail"><b>× 실패</b>실패한 job 및 로그를 확인한다.</div></div>
+<p>파일을 여러 개 한꺼번에 수정하는 경우 하나의 Commit으로 묶는 것이 편리하다. 배포 성공 이후에도 이전 화면이 보이면 브라우저 캐시를 무시하고 새로 고침한다.</p>
+<table><thead><tr><th>증상</th><th>점검할 항목</th></tr></thead><tbody><tr><td>404</td><td>주소, 파일명, 배포 설정, 최근 Actions 실행</td></tr><tr><td>빈 페이지</td><td>HTML 파일 크기, 원본 파일, 응답 내용, 캐시</td></tr><tr><td>목록에 문서 없음</td><td>documents.json 저장 여부, 배열 구조, category 및 path</td></tr><tr><td>JSON 로딩 안내 표시</td><td>JSON 문법 오류, 루트 위치, 실제 배포 반영 여부</td></tr><tr><td>기존 문서 링크가 끊김</td><td>파일 이동 후 JSON의 path 수정 여부 및 상대경로</td></tr></tbody></table></section>
+<section id="manage"><h2><span class="num">10</span>문서가 많아질 때: Git으로 관리 및 계정 이전</h2>
+<p>초기에는 웹 업로드로 충분하지만 여러 파일을 자주 변경하는 경우 VS Code와 Git을 사용하는 편이 안전하고 편리하다. 계정 아이디는 자신의 GitHub 아이디로 바꾼다.</p>
+<div class="codebox"><button class="copy" type="button" data-copy="gitclone">복사</button><pre id="gitclone"><code>git clone https://github.com/사용자ID/tech-docs.git
+cd tech-docs
+git status</code></pre></div>
+<p>로컬 폴더에 새 HTML을 저장하고 목록 JSON을 수정한 뒤 변경 파일을 검토한다.</p>
+<div class="codebox"><button class="copy" type="button" data-copy="gitpush">복사</button><pre id="gitpush"><code>git status
+git add server/github-pages.html documents.json
+git diff --cached
+git commit -m "Add GitHub Pages guide"
+git push origin main</code></pre></div>
+<p>위 명령은 이 문서 등록을 가정한 예시다. 이미 등록했다면 다시 실행할 필요가 없다. 다른 문서를 등록할 때는 실제 파일 경로 및 커밋 메시지를 변경한다. Push 전 공개하면 안 되는 파일이 포함되지 않았는지 확인한다.</p>
+<h3>나중에 다른 계정을 사용한다면</h3><p>저장소 Settings 하단 Danger Zone의 Transfer 기능으로 소유권을 다른 계정으로 이전하거나 별도 저장소로 복제할 수 있다. 다만 GitHub Pages 주소는 사용자 아이디가 바뀌면 변경되며 기존 Pages URL이 자동 리디렉션되지 않는다. 이전 후 Pages 설정, 공유한 링크, 로컬 Git remote를 확인한다.</p><p><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository">GitHub 공식 저장소 이전 안내</a></p></section>
+<section id="check"><h2>최종 점검 체크리스트</h2><p class="sub">재구축 및 신규 문서 등록 시 확인한다. 체크 상태는 현재 페이지에만 적용된다.</p><div class="progress"><progress id="check-progress" max="9" value="0"></progress><output id="check-count">0 / 9</output></div><form class="qa" id="checklist"><label><input type="checkbox"><span>기존 계정에서 공개 가능한 자료만 포함된 저장소 생성</span></label><label><input type="checkbox"><span>Settings → Pages에서 main / (root) 배포 설정</span></label><label><input type="checkbox"><span>개별 HTML 파일 업로드 및 정상 URL 확인</span></label><label><input type="checkbox"><span>폴더별 분류와 정상 문서 파일 크기 확인</span></label><label><input type="checkbox"><span>루트에 메인 페이지와 문서 목록 JSON 등록</span></label><label><input type="checkbox"><span>신규 문서 정보를 JSON 배열에 추가</span></label><label><input type="checkbox"><span>최근 Actions 배포 성공 확인</span></label><label><input type="checkbox"><span>메인 페이지 검색 및 카테고리 확인</span></label><label><input type="checkbox"><span>메인 목록에서 새 문서를 클릭하여 열람 확인</span></label></form>
+<h3>참고 자료</h3><ul class="refs"><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Docs — GitHub Pages란?</a></li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">사이트 생성 및 배포 확인</a></li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">배포 소스 설정 (실제 화면 안내 포함)</a></li><li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">파일 업로드</a></li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">404 오류 해결</a></li></ul><p class="sub">이 문서는 2026년 12월 26일 실제 작업 기록과 공식 안내에 기반한다. 화면 경로 표기와 구성도는 설명을 위해 직접 정리한 것으로 실제 서비스 UI는 변경될 수 있다.</p></section>
+</main></div><footer>Tech Docs · GitHub Pages 개인 기술문서 사이트 구축 기록</footer>
+<script>
+"use strict";
+const checks=[...document.querySelectorAll("#checklist input")];
+function update(){const n=checks.filter(c=>c.checked).length;document.getElementById("check-progress").value=n;document.getElementById("check-count").textContent=n+" / "+checks.length}
+checks.forEach(c=>c.addEventListener("change",update));update();
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
+ const el=document.getElementById(btn.dataset.copy);const t=el.textContent;
+ try{await navigator.clipboard.writeText(t);btn.textContent="복사됨";setTimeout(()=>btn.textContent="복사",1500);}
+ catch{const range=document.createRange();range.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent="선택됨 · Ctrl/Cmd+C";}
+}));
+</script></body></html>
