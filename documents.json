@@ -17,6 +17,22 @@
       "created":"2026-12-26",
       "updated":"2026-12-26",
       "tags":["Linux Mint","macOS","MacBook Pro","듀얼 부팅","설치 가이드"]
+    },
+    {
+      "id": "github-pages-guide",
+      "title": "GitHub Pages · 개인 기술문서 사이트 구축 가이드",
+      "description": "기존 GitHub 계정으로 기술문서 사이트를 구성하는 방법과 문서 등록, 자동 배포, 404 및 빈 페이지 문제 해결 기록.",
+      "category": "server",
+      "path": "server/github-pages.html",
+      "created": "2026-12-26",
+      "updated": "2026-12-26",
+      "tags": [
+        "GitHub Pages",
+        "GitHub",
+        "HTML",
+        "정적 웹사이트",
+        "자동 배포"
+      ]
     }
   ]
 }
