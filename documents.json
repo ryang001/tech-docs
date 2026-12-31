@@ -33,6 +33,23 @@
         "정적 웹사이트",
         "자동 배포"
       ]
-    }
+    },
+    {
+      "id": "linux-dotnet-winforms-cross-build",
+      "title": "Linux에서 C# WinForms 개발 및 Windows EXE 빌드",
+      "description": "Linux에서 .NET SDK 개발 환경을 구축하고 C# WinForms 프로그램을 Windows용 단일 EXE로 교차 빌드하는 방법과 실제 검증 결과를 정리했습니다.",
+      "category": "development",
+      "path": "development/linux-dotnet-winforms-cross-build.html",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "tags": [
+        "Linux",
+        "C#",
+        ".NET",
+        "WinForms",
+        "Cross Compilation",
+        "개발 환경"
+      ]
+    }    
   ]
 }
